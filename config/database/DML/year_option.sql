@@ -1,0 +1,9 @@
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2019,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2020,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2021,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2022,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2023,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2024,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2025,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2026,0);
+INSERT INTO `year_option` (`selected_year`,`is_selected`) VALUES (2027,0);

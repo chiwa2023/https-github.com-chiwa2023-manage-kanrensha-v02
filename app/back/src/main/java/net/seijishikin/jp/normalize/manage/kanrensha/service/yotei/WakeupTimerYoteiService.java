@@ -11,6 +11,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.dto.user.NotifyPartnerApiLi
 import net.seijishikin.jp.normalize.manage.kanrensha.dto.z_force.ForceDumpCapsuleDto;
 import net.seijishikin.jp.normalize.manage.kanrensha.entity.TimerYoteiEntity;
 import net.seijishikin.jp.normalize.manage.kanrensha.service.user.NotificationPartnerApiTokenLimitAsyncService;
+import net.seijishikin.jp.normalize.manage.kanrensha.service.util.WriteLogService;
 import net.seijishikin.jp.normalize.manage.kanrensha.service.yotei.function.YoteiFuncDeleteLimitOverTokenService;
 import net.seijishikin.jp.normalize.manage.kanrensha.service.yotei.function.YoteiFuncDeleteStorageTempFileService;
 import net.seijishikin.jp.normalize.manage.kanrensha.service.yotei.function.YoteiFuncForceDumpHistorySabunService;
@@ -67,6 +68,10 @@ public class WakeupTimerYoteiService {
     @Autowired
     private YoteiFuncDeleteLimitOverTokenService yoteiFuncDeleteLimitOverTokenService;
 
+    /** ログ書き出しService */
+    @Autowired
+    private WriteLogService writeLogService;
+
     /**
      * 処理を行う
      * 
@@ -119,6 +124,7 @@ public class WakeupTimerYoteiService {
 
                 default:
                     // その他の未指定は該当なしで何もしない
+                    writeLogService.writeWarn("実行する予定コードが不適切です");
                     return false;
             }
         } catch (Exception exception) { // NOPMD 業務的な理由から積極的に許容

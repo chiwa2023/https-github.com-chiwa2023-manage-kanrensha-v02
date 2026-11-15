@@ -23,7 +23,7 @@ const urlBack: string = RoutePathConstants.DOMAIN + RoutePathConstants.BASE_PATH
 // よく使う定数
 const BLANK: string = "";
 const INIT_NUMBER: number = 0;
-// const SERVER_STATUS_OK: number = 200;
+const SERVER_STATUS_OK: number = 200;
 const SERVER_STATUS_ERROR: number = 400;
 const INQUIRE_FLG: boolean = false;
 const ERR_MESS_ONLY: boolean = true;
@@ -72,6 +72,7 @@ const optionsView: ComputedRef<SelectOptionStringDtoInterface[]> = computed(() =
 const selectedTask: Ref<string> = ref("");
 const switchYear: Ref<string> = ref("");
 const tansferDisabled: ComputedRef<boolean> = computed(() => BLANK === selectedTask.value);
+let actionStatus = INIT_NUMBER;
 onBeforeMount(async () => {
     // ログインと権限チェック(全ユーザ共通なのでログイン情報格納のみ)
     if (INIT_NUMBER === props.userDto.userPersonId) {
@@ -112,6 +113,7 @@ onBeforeMount(async () => {
                             infoLevel.value = MessageConstants.LEVEL_INFO;
                             messageType.value = MessageConstants.VIEW_TOAST;
                             message.value = "未処理タスクは存在しませんでした";
+                            actionStatus = SERVER_STATUS_OK;
                         } else {
                             notCompletedTaskInfo.notCompleteTaskDto = resultDtoTask.value;
                             optionsThisYear.value = convertTaskToOption(resultDtoTask.value.listThisYear);
@@ -171,7 +173,11 @@ function recieveSubmit() {
     // 非表示
     infoLevel.value = 0;
     messageType.value = 0;
-    router.push(RoutePathConstants.PAGE_LOGOUT);
+    // 正常アクセスができないときはログアウトする
+    if (SERVER_STATUS_OK !== actionStatus) {
+        router.push(RoutePathConstants.PAGE_LOGOUT);
+    }
+    actionStatus = INIT_NUMBER;
 }
 
 const isShowTask: Ref<Boolean> = ref(false);
