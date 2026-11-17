@@ -12,6 +12,8 @@
 
 4. 暗号化crypto-js導入 `npm i --save-dev @types/crypto-js`
 
+5. vue-router導入 `npm install vue-router`
+
 5. vitest.config.jsの追加
 
 6. eslint導入 `npm install eslint --save-dev`
