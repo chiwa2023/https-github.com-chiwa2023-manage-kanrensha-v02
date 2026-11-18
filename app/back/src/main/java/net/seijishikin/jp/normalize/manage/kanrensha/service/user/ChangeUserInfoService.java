@@ -15,7 +15,6 @@ import net.seijishikin.jp.normalize.common_tool.utils.SetTableDataHistoryUtil;
 import net.seijishikin.jp.normalize.manage.kanrensha.dto.user.EditUserPersonCapsuleDto;
 import net.seijishikin.jp.normalize.manage.kanrensha.entity.UserPersonEntity;
 import net.seijishikin.jp.normalize.manage.kanrensha.entity.UserRoleEntity;
-import net.seijishikin.jp.normalize.manage.kanrensha.logic.user.ChangeUserRoleLogic;
 import net.seijishikin.jp.normalize.manage.kanrensha.repository.UserPersonRepository;
 import net.seijishikin.jp.normalize.manage.kanrensha.repository.UserRoleRepository;
 
@@ -35,7 +34,7 @@ public class ChangeUserInfoService {
 
     /** ユーザ権限変更Logic */
     @Autowired
-    private ChangeUserRoleLogic changeUserRoleLogic;
+    private ChangeUserRoleService changeUserRoleService;
 
     /** テーブル履歴設定Utility */
     @Autowired
@@ -84,7 +83,7 @@ public class ChangeUserInfoService {
         userPersonRepository.save(oldPersonEntity).getUserPersonId();
 
         // 新規Entityを設定
-        String newName = capsuleDto.getUserDto().getUserPersonName();
+        String newName = capsuleDto.getEditUser().getUserPersonName();
         newPersonEntity.setUserPersonName(newName);
         newPersonEntity.setIsAlertTaskStart(capsuleDto.getIsAlertTaskStart());
         newPersonEntity.setIsAlertTaskEnd(capsuleDto.getIsAlertTaskEnd());
@@ -96,8 +95,8 @@ public class ChangeUserInfoService {
 
         String email = oldPersonEntity.getEmail();
         List<UserRoleEntity> oldRoles = userRoleRepository.findByEmailAndIsLatestTrue(email);
-        List<UserRoleEntity> listNewRole = changeUserRoleLogic.practice(oldRoles,
-                capsuleDto.getUserDto().getListRoles(), operatorUserDto);
+        List<UserRoleEntity> listNewRole = changeUserRoleService.practice(oldRoles, capsuleDto.getEditUser(),
+                operatorUserDto);
 
         if (!listNewRole.isEmpty()) {
 
@@ -110,8 +109,8 @@ public class ChangeUserInfoService {
                 newRoleEntity.setEmail(email);
                 setTableDataHistoryUtil.practiceInsert(operatorUserDto, newRoleEntity);
                 newRoleEntity.setUserRoleId(0); // auto increment明記
-                userRoleRepository.save(newRoleEntity);
             }
+            userRoleRepository.saveAll(listNewRole);
         }
 
         return resultDto;

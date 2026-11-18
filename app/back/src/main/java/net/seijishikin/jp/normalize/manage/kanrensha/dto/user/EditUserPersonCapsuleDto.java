@@ -2,9 +2,9 @@ package net.seijishikin.jp.normalize.manage.kanrensha.dto.user;
 
 import java.io.Serializable;
 
-import jakarta.persistence.Column;
 import net.seijishikin.jp.normalize.common_tool.dto.DtoEntityInitialValueInterface;
 import net.seijishikin.jp.normalize.common_tool.dto.FrameworkCapsuleDto;
+import net.seijishikin.jp.normalize.common_tool.dto.LeastUserDto;
 
 /**
  * ユーザ情報編集Dto
@@ -16,7 +16,6 @@ public class EditUserPersonCapsuleDto extends FrameworkCapsuleDto // NOPMD DataC
     private static final long serialVersionUID = 1L;
 
     /** タスク開始通知有無 */
-    @Column(name = "is_alert_task_start")
     private Boolean isAlertTaskStart = INIT_BOOLEAN;
 
     /**
@@ -38,7 +37,6 @@ public class EditUserPersonCapsuleDto extends FrameworkCapsuleDto // NOPMD DataC
     }
 
     /** タスク終了通知有無 */
-    @Column(name = "is_alert_task_end")
     private Boolean isAlertTaskEnd = INIT_BOOLEAN;
 
     /**
@@ -57,6 +55,27 @@ public class EditUserPersonCapsuleDto extends FrameworkCapsuleDto // NOPMD DataC
      */
     public void setIsAlertTaskEnd(final Boolean isAlertTaskEnd) {
         this.isAlertTaskEnd = isAlertTaskEnd;
+    }
+
+    /** 編集対象ユーザ最小限 */
+    private LeastUserDto editUser = new LeastUserDto();
+
+    /**
+     * 編集対象ユーザ最小限を設定する
+     * 
+     * @return 編集対象ユーザ最小限
+     */
+    public LeastUserDto getEditUser() {
+        return editUser;
+    }
+
+    /**
+     * 編集対象ユーザ最小限を取得する
+     * 
+     * @param editUser 編集対象ユーザ最小限
+     */
+    public void setEditUser(final LeastUserDto editUser) {
+        this.editUser = editUser;
     }
 
 }
