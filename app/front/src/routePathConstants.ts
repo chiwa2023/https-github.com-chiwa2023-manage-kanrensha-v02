@@ -249,6 +249,9 @@ export default class RoutePathConstants {
     /** タスク情報検索 */
     static readonly PAGE_SEARCH_TASK_INFO: string = this.BASE_PATH + "/search-task-info";
 
+    /** メッセージ全配信 */
+    static readonly PAGE_DISTRIBUTION_ALL: string = this.BASE_PATH + "/distribution-all";
+
     /** 開発テンプレート(共通ツール) */
     static readonly PAGE_DEVELOP_TEMPLATE: string = this.BASE_PATH + "/develop-template";
 

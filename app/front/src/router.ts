@@ -162,6 +162,10 @@ const routes = [
 
     // タスク情報
     { path: RoutePathConstants.PAGE_SEARCH_TASK_INFO, name: "SearchTaskInfo", component: () => import("./components/main/pages/task_info/SearchTaskInfo.vue") },
+
+    // メッセージ全配信
+    { path: RoutePathConstants.PAGE_DISTRIBUTION_ALL, name: "DistributionAll", component: () => import("./components/main/pages/distribution_all/DistributionAll.vue") },
+
 ];
 
 const router = createRouter({

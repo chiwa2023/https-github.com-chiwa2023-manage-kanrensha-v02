@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version>
+		<version>4.1.3</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>net.seijishikin.jp.normalize.manage.kanrensha</groupId>
@@ -124,13 +124,13 @@
 		<!-- 初回、下記2つのjarをmaven参照ディレクトリに複写するため、下記をコメントアウトし、
 		mvnw clean install -DskipTests したのち 再度コメント外して有効化する必要がある -->
 
-		<!--　政治資金関係XML読み書き -->
+		<!--　政治資金関係XML読み書き  -->	
 		<dependency>
 			<groupId>net.seijishikin.jp.normalize.manage.kanrensha.lib</groupId>
 			<version>0.5.0-SNAPSHOT</version>
 			<artifactId>published_document</artifactId>
 		</dependency>
-		 
+	 
 		<!--　このプロジェクト共通Tool -->
 		<dependency>
 			<groupId>
@@ -138,7 +138,8 @@
 			<version>0.5.1-SNAPSHOT</version>
 			<artifactId>common_tool</artifactId>
 		</dependency>
-		  
+
+ 		  
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-configuration-processor</artifactId>
