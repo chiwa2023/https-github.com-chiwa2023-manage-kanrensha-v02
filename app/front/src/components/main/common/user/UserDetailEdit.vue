@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onBeforeMount, ref, type Ref } from 'vue';
-import { AccessTokenNotFoundError, getErrorMessage, MessageConstants, MessageView, TokenRefreshError, UserRoleConstants, type LeastUserDtoInterface } from 'seijishikin-jp-normalize_common-tool';
+import { computed, onBeforeMount, ref, toRaw, type ComputedRef, type Ref } from 'vue';
+import { AccessTokenNotFoundError, getErrorMessage, MessageConstants, MessageView, SearchKanrenshaPerson, TokenRefreshError, UserRoleConstants, type KanrenshaPersonMasterEntityInterface, type LeastUserDtoInterface } from 'seijishikin-jp-normalize_common-tool';
 import getAuthorizedPromiseArea from '../../dto/login/getAuthorizedPromiseArea';
 import RoutePathConstants from '../../../../routePathConstants';
 import { GetUserDtoCapsuleDto, type GetUserDtoCapsuleDtoInterface } from '../../dto/user/getUserDtoCapsuleDto';
@@ -14,6 +14,7 @@ const emits = defineEmits(["sendCancelEditUser", "sendEditUserInterface"]);
 // よく使う定数
 const BLANK: string = "";
 const INIT_NUMBER: number = 0;
+const INIT_BOOLEAN: boolean = false;
 const SERVER_STATUS_OK: number = 200;
 const SERVER_STATUS_ERROR: number = 400;
 const INQUIRE_FLG: boolean = false;
@@ -30,6 +31,8 @@ const message: Ref<string> = ref(BLANK);
 // back側アクセス
 const urlBack: string = RoutePathConstants.DOMAIN + RoutePathConstants.BASE_PATH;
 
+
+
 // 表示用変数
 const editUserDto: Ref<EditUserPersonCapsuleDtoInterface> = ref(new EditUserPersonCapsuleDto());
 const hasRoleManager: Ref<boolean> = ref(false);
@@ -38,6 +41,11 @@ const hasRolePartnerApi: Ref<boolean> = ref(false);
 const kanrenshaRole: Ref<string> = ref("");
 const disabledKanrensha: Ref<boolean> = ref(false);
 const disabledRiyousha: Ref<boolean> = ref(false);
+const disabledSearchKanrenshaPerson: Ref<boolean> = ref(true);
+const visibleKanrenshaCode: ComputedRef<boolean> = computed(() =>
+    !(editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_KIGYOU_DT)
+        || editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_SEIJIDANTAI))
+);
 
 onBeforeMount(() => {
 
@@ -58,13 +66,13 @@ onBeforeMount(() => {
             .then(async (response) => {
                 const resultDto: GetUserDtoResultDtoInterface = await response.json();
 
+
                 if (response.status > SERVER_STATUS_ERROR) {
                     message.value = getErrorMessage(resultDto.message, ERR_MESS_ONLY);
                     infoLevel.value = MessageConstants.LEVEL_ERROR;
                     messageType.value = MessageConstants.VIEW_OK;
                     return;
                 }
-
 
                 if (resultDto.isFailure) {
                     infoLevel.value = MessageConstants.LEVEL_ERROR;
@@ -73,26 +81,33 @@ onBeforeMount(() => {
                     return;
                     return;
                 } else {
-                    editUserDto.value.userDto = resultDto.userDto;
+                    editUserDto.value.editUser = structuredClone(toRaw(resultDto.userDto));
+                    editUserDto.value.userDto = props.userDto;
                     editUserDto.value.isAlertTaskStart = resultDto.isAlertTaskStart;
                     editUserDto.value.isAlertTaskEnd = resultDto.isAlertTaskEnd;
+
+                    // 関連者個人コードが未指定の時のみ、新規に関連者コードを指定できる
+                    if (BLANK === editUserDto.value.editUser.kanrenshaCode) {
+                        disabledSearchKanrenshaPerson.value = false;
+                    }
+
                     // 利用者権限設定
-                    if (editUserDto.value.userDto.listRoles.includes(UserRoleConstants.ROLE_MANAGER)) {
+                    if (editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_MANAGER)) {
                         hasRoleManager.value = true;
                     }
-                    if (editUserDto.value.userDto.listRoles.includes(UserRoleConstants.ROLE_PARTNER_API)) {
+                    if (editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_PARTNER_API)) {
                         hasRolePartnerApi.value = true;
                     }
                     // 関連者者権限設定
-                    if (editUserDto.value.userDto.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_PERSON)) {
+                    if (editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_PERSON)) {
                         kanrenshaRole.value = UserRoleConstants.KANRENSHA_PERSON;
                     }
-                    if (editUserDto.value.userDto.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_KIGYOU_DT)) {
+                    if (editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_KIGYOU_DT)) {
                         kanrenshaRole.value = UserRoleConstants.KANRENSHA_KIGYOU_DT;
                         disabledKanrensha.value = true;
                         disabledRiyousha.value = true;
                     }
-                    if (editUserDto.value.userDto.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_SEIJIDANTAI)) {
+                    if (editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_SEIJIDANTAI)) {
                         kanrenshaRole.value = UserRoleConstants.KANRENSHA_SEIJIDANTAI;
                         disabledKanrensha.value = true;
                         disabledRiyousha.value = true;
@@ -128,6 +143,45 @@ function onSave() {
         messageType.value = MessageConstants.VIEW_OK;
         message.value = "すべての権限をなくす場合は、アイコンをクリックして個人メニューを出し、退会処理をしてください";
         return;
+    }
+
+
+    if (hasRoleManager.value && !editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_MANAGER)) {
+        editUserDto.value.editUser.listRoles.push(UserRoleConstants.ROLE_MANAGER);
+    }
+    // チェックを外したとき、運営者権限を除去
+    if (!hasRoleManager.value && editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_MANAGER)) {
+        const indexManager = editUserDto.value.editUser.listRoles.indexOf(UserRoleConstants.ROLE_MANAGER);
+        if (indexManager !== -1) {
+            editUserDto.value.editUser.listRoles.splice(indexManager, 1);
+        }
+        // SE権限を持っていた場合はSE権限も除去
+        const indexAdmin = editUserDto.value.editUser.listRoles.indexOf(UserRoleConstants.ROLE_ADMIN);
+        if (indexAdmin !== -1) {
+            editUserDto.value.editUser.listRoles.splice(indexAdmin, 1);
+        }
+    }
+
+    if (hasRolePartnerApi.value && !editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_PARTNER_API)) {
+        editUserDto.value.editUser.listRoles.push(UserRoleConstants.ROLE_PARTNER_API);
+    }
+    // チェックを外したとき、APIパートナー権限を除去
+    if (!hasRolePartnerApi.value && editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_PARTNER_API)) {
+        const index = editUserDto.value.editUser.listRoles.indexOf(UserRoleConstants.ROLE_PARTNER_API);
+        if (index !== -1) {
+            editUserDto.value.editUser.listRoles.splice(index, 1);
+        }
+    }
+    // 関連者個人が設定されいたら追加する
+    if (kanrenshaRole.value === UserRoleConstants.KANRENSHA_PERSON && !editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_PERSON)) {
+        editUserDto.value.editUser.listRoles.push(UserRoleConstants.ROLE_KANRENSHA_PERSON);
+    }
+    // 関連者個人を持っていたが外した場合はリストから除去する
+    if (kanrenshaRole.value === UserRoleConstants.NONE && editUserDto.value.editUser.listRoles.includes(UserRoleConstants.ROLE_KANRENSHA_PERSON)) {
+        const index = editUserDto.value.editUser.listRoles.indexOf(UserRoleConstants.ROLE_KANRENSHA_PERSON);
+        if (index !== -1) {
+            editUserDto.value.editUser.listRoles.splice(index, 1);
+        }
     }
 
     // 更新実行
@@ -198,6 +252,20 @@ function recieveSubmit() {
     messageType.value = 0;
     actionStatus = INIT_NUMBER;
 }
+
+// 個人検索
+const isSearchPerson: Ref<boolean> = ref(INIT_BOOLEAN);
+function recievePersonInterface(entity: KanrenshaPersonMasterEntityInterface) {
+    editUserDto.value.editUser.kanrenshaCode = entity.personKanrenshaCode;
+    kanrenshaRole.value = UserRoleConstants.KANRENSHA_PERSON;
+    isSearchPerson.value = false;
+}
+function recieveCancelPerson() {
+    isSearchPerson.value = false;
+}
+function onSearchPerson() {
+    isSearchPerson.value = true;
+}
 </script>
 <template>
     <h3>ユーザ情報編集</h3>
@@ -207,7 +275,7 @@ function recieveSubmit() {
             識別コード
         </div>
         <div class="right-area">
-            {{ editUserDto.userDto.userPersonCode }}
+            {{ editUserDto.editUser.userPersonCode }}
         </div>
     </div>
 
@@ -216,7 +284,7 @@ function recieveSubmit() {
             ユーザ名
         </div>
         <div class="right-area">
-            <input type="text" v-model="editUserDto.userDto.userPersonName">
+            <input type="text" v-model="editUserDto.editUser.userPersonName">
         </div>
     </div>
     <div class="one-line" v-if="disabledRiyousha">
@@ -243,14 +311,24 @@ function recieveSubmit() {
             関連者権限
         </div>
         <div class="right-area">
-            <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.NONE
-                :disabled="disabledKanrensha">なし
-            <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.KANRENSHA_PERSON
-                class="left-space" :disabled="disabledKanrensha">個人
-            <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.KANRENSHA_KIGYOU_DT
-                class="left-space" disabled="true">企業／団体
-            <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.KANRENSHA_SEIJIDANTAI
-                class="left-space" disabled="true">政治団体
+            <div class="form-group-vertical">
+                <div>
+                    <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.NONE
+                        :disabled="disabledKanrensha">なし
+                </div>
+                <div>
+                    <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.KANRENSHA_PERSON
+                        :disabled="disabledKanrensha">個人<span v-if="visibleKanrenshaCode" class="left-space">関連者個人コード：{{
+                            editUserDto.editUser.kanrenshaCode }}<button class="left-space" @click="onSearchPerson"
+                            :disabled="disabledSearchKanrenshaPerson">指定</button></span>
+                </div>
+                <div>
+                    <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.KANRENSHA_KIGYOU_DT
+                        disabled="true">企業／団体
+                    <input type="radio" id="role" v-model="kanrenshaRole" :value=UserRoleConstants.KANRENSHA_SEIJIDANTAI
+                        class="left-space" disabled="true">政治団体
+                </div>
+            </div>
         </div>
     </div>
 
@@ -277,6 +355,16 @@ function recieveSubmit() {
             :caller="caller" @send-submit="recieveSubmit">
         </MessageView>
     </div>
+
+    <!-- 個人検索 -->
+    <div v-if="isSearchPerson" class="overBackground"></div>
+    <div v-if="isSearchPerson" class="overComponent">
+        <SearchKanrenshaPerson @send-person-interface="recievePersonInterface" @send-cancel-person="recieveCancelPerson"
+            :is-raise-commponet="true">
+        </SearchKanrenshaPerson>
+    </div>
+
+
 
 </template>
 <style scoped></style>

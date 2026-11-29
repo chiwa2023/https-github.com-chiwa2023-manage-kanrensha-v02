@@ -124,7 +124,9 @@ public class TaskInfoConstants { // NOPMD DataClass
     /** 問い合わせ回答 */
     public static final int CONTACT_ADD = 412;
 
-    
+    /** メッセージ全配信 */
+    public static final int DISTRIBUTION_ALL = 451;
+
     /** 関連者組織他者紐づけ */
     public static final int ORG_COMBINE_PERSON_KANRENSHA = 801;
 

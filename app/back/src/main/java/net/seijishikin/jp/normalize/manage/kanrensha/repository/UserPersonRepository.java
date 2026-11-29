@@ -3,6 +3,7 @@ package net.seijishikin.jp.normalize.manage.kanrensha.repository;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -135,4 +136,13 @@ public interface UserPersonRepository
      * @return 検索結果
      */
     Optional<UserPersonEntity> findFirstByUserPersonCodeAndIsLatestTrueOrderByInsertTimestampDesc(Integer userCode);
+
+    /**
+     * 最新ユーザをシステム設定ユーザ以外を除外して取得する
+     * 
+     * @param userCode ユーザコード
+     * @param pageable ページング
+     * @return 検索結果
+     */
+    Page<UserPersonEntity> findByIsLatestTrueAndUserPersonCodeGreaterThan(Integer userCode, Pageable pageable);
 }

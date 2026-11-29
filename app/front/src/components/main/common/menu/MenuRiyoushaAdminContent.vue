@@ -61,6 +61,7 @@ import RoutePathConstants from '../../../../routePathConstants';
             <h4 class="menu-title">SE権限メニュー</h4>
             <RouterLink class="menu-item" :to=RoutePathConstants.PAGE_USER_CHANGE>他者ユーザ変更</RouterLink>
             <RouterLink class="menu-item" :to=RoutePathConstants.PAGE_ADMIN_PROMOTE>管理者からSE権限へ引き上げ</RouterLink>
+            <RouterLink class="menu-item" :to=RoutePathConstants.PAGE_DISTRIBUTION_ALL>メッセージ全ユーザ配信</RouterLink>
         </div>
     </div>
 

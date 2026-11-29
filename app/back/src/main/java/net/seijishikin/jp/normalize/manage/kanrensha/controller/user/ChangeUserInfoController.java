@@ -62,9 +62,12 @@ public class ChangeUserInfoController {
             resultDto = changeUserInfoService.practice(capsuleDto, operationUserdto);
 
             if (resultDto.getIsFailure()) {
+                resultDto.setIsFailure(true);
+                resultDto.setMessage(FrameworkMessageAndResultDto.MESSAGE_NO_RECORD);
                 return ResponseEntity.status(HttpStatus.ACCEPTED).body(resultDto);
 
             } else {
+                resultDto.setMessage(FrameworkMessageAndResultDto.MESSAGE_EXPECTED);
                 return ResponseEntity.status(HttpStatus.OK).body(resultDto);
             }
 
