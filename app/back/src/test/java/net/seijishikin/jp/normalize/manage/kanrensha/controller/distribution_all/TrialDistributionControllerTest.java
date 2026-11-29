@@ -27,6 +27,9 @@ import net.seijishikin.jp.normalize.common_tool.utils.GetObjectMapperWithTimeMod
 import net.seijishikin.jp.normalize.manage.kanrensha.controller.PathRouteConstants;
 import net.seijishikin.jp.normalize.manage.kanrensha.dto.distribution_all.DistributionAllCapsuleDto;
 
+/**
+ * TrialDistributionController単体テスト
+ */
 @SpringJUnitConfig
 @AutoConfigureMockMvc
 @SpringBootTest

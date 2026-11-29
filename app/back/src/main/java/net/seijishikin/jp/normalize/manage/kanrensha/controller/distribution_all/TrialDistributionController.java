@@ -38,6 +38,12 @@ public class TrialDistributionController {
     @Autowired
     private ValidateAuthoraizeUserDetailLogic validateAuthoraizeUserDetailLogic;
 
+    /**
+     * 処理を行う
+     * 
+     * @param capsuleDto ユーザ全配信実行条件
+     * @return レスポンス
+     */
     @PostMapping("/trial")
     public ResponseEntity<FrameworkMessageAndResultDto> practice(
             final @RequestBody DistributionAllCapsuleDto capsuleDto) {

@@ -13,9 +13,13 @@ import net.seijishikin.jp.normalize.manage.kanrensha.dto.send_message.MailDataDt
 import net.seijishikin.jp.normalize.manage.kanrensha.dto.send_message.SendMaileResultDto;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.send_message.SendMailUserLogic;
 
+/**
+ * ユーザ全配信試行Service
+ */
 @Service
 public class TrialDistributionService {
 
+    /** メール送信Logic */
     @Autowired
     private SendMailUserLogic sendMailUserLogic;
 
@@ -23,7 +27,13 @@ public class TrialDistributionService {
     @Value("${app.send.mail.address:test@example.com}")
     private String sendEmail;
 
-    public SendMaileResultDto practice(DistributionAllCapsuleDto capsuleDto) {
+    /**
+     * 処理を行う
+     * 
+     * @param capsuleDto ユーザ全配信試行実行条件
+     * @return レスポンス
+     */
+    public SendMaileResultDto practice(final DistributionAllCapsuleDto capsuleDto) {
 
         SimpleMailMessage mailMessage = new SimpleMailMessage();
 

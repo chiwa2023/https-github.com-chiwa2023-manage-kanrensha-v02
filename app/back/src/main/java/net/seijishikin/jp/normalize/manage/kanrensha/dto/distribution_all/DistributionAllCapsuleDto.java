@@ -5,7 +5,10 @@ import java.io.Serializable;
 import net.seijishikin.jp.normalize.common_tool.dto.DtoEntityInitialValueInterface;
 import net.seijishikin.jp.normalize.common_tool.dto.FrameworkCapsuleDto;
 
-public class DistributionAllCapsuleDto extends FrameworkCapsuleDto //
+/**
+ * メッセージユーザ全配信実行Dto
+ */
+public class DistributionAllCapsuleDto extends FrameworkCapsuleDto // NOPMD DataClass
         implements Serializable, DtoEntityInitialValueInterface {
 
     /** Serialize id */
@@ -20,27 +23,57 @@ public class DistributionAllCapsuleDto extends FrameworkCapsuleDto //
     /** テスト配信アドレス */
     private String mailAddTrial = INIT_STRING;
 
+    /**
+     * メッセージ内容を指定する
+     * 
+     * @return メッセージ内容
+     */
     public String getMessageBody() {
         return messageBody;
     }
 
-    public void setMessageBody(String messageBody) {
+    /**
+     * メッセージ内容を設定する
+     * 
+     * @param messageBody メッセージ内容
+     */
+    public void setMessageBody(final String messageBody) {
         this.messageBody = messageBody;
     }
 
+    /**
+     * メッセージタイトルを指定する
+     * 
+     * @return メッセージタイトル
+     */
     public String getMessageTitle() {
         return messageTitle;
     }
 
-    public void setMessageTitle(String messageTitle) {
+    /**
+     * メッセージタイトルを設定する
+     * 
+     * @param messageTitle メッセージタイトル
+     */
+    public void setMessageTitle(final String messageTitle) {
         this.messageTitle = messageTitle;
     }
 
+    /**
+     * テスト配信アドレスを指定する
+     * 
+     * @return テスト配信アドレス
+     */
     public String getMailAddTrial() {
         return mailAddTrial;
     }
 
-    public void setMailAddTrial(String mailAddTrial) {
+    /**
+     * テスト配信アドレスを設定する
+     * 
+     * @param mailAddTrial テスト配信アドレス
+     */
+    public void setMailAddTrial(final String mailAddTrial) {
         this.mailAddTrial = mailAddTrial;
     }
 

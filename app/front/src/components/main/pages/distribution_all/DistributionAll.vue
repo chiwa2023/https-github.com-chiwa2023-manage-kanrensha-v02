@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-import { AccessTokenNotFoundError, getErrorMessage, getErrorUniqueIdMessage, getLoginUser, MessageConstants, MessageView, PagingControl, TokenRefreshError, type LeastUserDtoInterface } from 'seijishikin-jp-normalize_common-tool';
+import { AccessTokenNotFoundError, getAuthorizedPromiseArea, getErrorMessage, getErrorUniqueIdMessage, getLoginUser, MessageConstants, MessageView, PagingControl, TokenRefreshError, type FrameworkMessageAndResultDtoInterface, type LeastUserDtoInterface } from 'seijishikin-jp-normalize_common-tool';
 import { computed, ref, toRaw, type ComputedRef, type Ref } from 'vue';
 import RoutePathConstants from '../../../../routePathConstants';
 import AdminInfo from '../../common/user_info/AdminInfo.vue';
@@ -49,8 +49,66 @@ function onCancel() {
 
 function onSave() {
     capsuleDto.value.userDto = userDto.value;
-    alert(JSON.stringify(capsuleDto.value));
-    alert("全配信");
+
+    let url = "";
+    getAuthorizedPromiseArea().then(token => {
+        if (disableSave.value) {
+            // テストメールアドレス入力がある場合はテスト送信
+            url = urlBack + "/distribution-all/trial";
+        }else{
+            url = urlBack + "/distribution-all/execute";
+        }
+
+        alert(url);
+        const method = "POST";
+        const body = JSON.stringify(capsuleDto.value);
+        const headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-AUTH-TOKEN': 'Bearer ' + token
+        };
+        fetch(url, { method, headers, body })
+            .then(async (response) => {
+                const resultDto: FrameworkMessageAndResultDtoInterface = await response.json();
+
+                if (response.status > SERVER_STATUS_ERROR) {
+                    message.value = getErrorMessage(resultDto.message, ERR_MESS_ONLY);
+                    infoLevel.value = MessageConstants.LEVEL_ERROR;
+                    messageType.value = MessageConstants.VIEW_OK;
+                    return;
+                }
+
+                if (resultDto.isFailure) {
+                    infoLevel.value = MessageConstants.LEVEL_ERROR;
+                    messageType.value = MessageConstants.VIEW_OK;
+                    message.value = resultDto.message;
+                    return;
+                } else {
+                    infoLevel.value = MessageConstants.LEVEL_INFO;
+                    messageType.value = MessageConstants.VIEW_TOAST;
+                    message.value = resultDto.message;
+                    return;
+                }
+            })
+            .catch((error) => {
+                message.value = getErrorMessage(error, ERR_MESS_ONLY);
+                infoLevel.value = MessageConstants.LEVEL_ERROR;
+                messageType.value = MessageConstants.VIEW_OK;
+                return;
+            });
+    }).catch((e) => {
+        infoLevel.value = MessageConstants.LEVEL_ERROR;
+        messageType.value = MessageConstants.VIEW_OK;
+
+        // トークン保持または取得に失敗している場合
+        if (e instanceof AccessTokenNotFoundError || e instanceof TokenRefreshError) {
+            message.value = e.message;
+            return;
+        }
+
+        message.value = getErrorMessage(e, INQUIRE_FLG);
+        return;
+    });
 }
 
 </script>
@@ -86,7 +144,7 @@ function onSave() {
         </div>
         <div class="right-area">
             <input type="text" v-model="capsuleDto.mailAddTrial"> <button class="left-space"
-                :disabled="!disableSave">送信</button>
+                :disabled="!disableSave" @click="onSave">送信</button>
         </div>
     </div>
     <div class="footer">
