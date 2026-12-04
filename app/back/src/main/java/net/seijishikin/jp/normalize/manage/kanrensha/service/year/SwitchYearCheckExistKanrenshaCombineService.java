@@ -18,6 +18,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.CheckExist
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.CheckExistKanrenshaCombineY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.CheckExistKanrenshaCombineY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.CheckExistKanrenshaCombineY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.CheckExistKanrenshaCombineY2028Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.repository.YearOptionRepository;
 
 /**
@@ -84,7 +85,11 @@ public class SwitchYearCheckExistKanrenshaCombineService {
     @Autowired
     private CheckExistKanrenshaCombineY2027Logic checkExistKanrenshaCombineY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** 関連者紐づけ年存在確認Logic(2028) */
+    @Autowired
+    private CheckExistKanrenshaCombineY2028Logic checkExistKanrenshaCombineY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -146,6 +151,11 @@ public class SwitchYearCheckExistKanrenshaCombineService {
                 // 2027年
                 case YEAR_2027:
                     list.add(checkExistKanrenshaCombineY2027Logic.practice(personCode, orgCode, kanrenshaKbn));
+                    break;
+
+                // 2028年
+                case YEAR_2028:
+                    list.add(checkExistKanrenshaCombineY2028Logic.practice(personCode, orgCode, kanrenshaKbn));
                     break;
 
                 // case次回追加位置

@@ -20,6 +20,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.UpdateComb
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.UpdateCombineOrgY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.UpdateCombineOrgY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.UpdateCombineOrgY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.UpdateCombineOrgY2028Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.repository.YearOptionRepository;
 
 /**
@@ -89,7 +90,11 @@ public class SwitchYearUpdateCombineOrgService {
     @Autowired
     private UpdateCombineOrgY2027Logic updateCombineOrgY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** 関連者紐づけ更新Logic(2028) */
+    @Autowired
+    private UpdateCombineOrgY2028Logic updateCombineOrgY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -159,6 +164,12 @@ public class SwitchYearUpdateCombineOrgService {
                 // 2027年
                 case YEAR_2027:
                     updateCount += updateCombineOrgY2027Logic.practice(entity,
+                            listRecord.contains(String.valueOf(year)), userDto);
+                    break;
+
+                // 2028年
+                case YEAR_2028:
+                    updateCount += updateCombineOrgY2028Logic.practice(entity,
                             listRecord.contains(String.valueOf(year)), userDto);
                     break;
 

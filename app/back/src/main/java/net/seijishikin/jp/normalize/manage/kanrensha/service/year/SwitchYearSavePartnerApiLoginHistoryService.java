@@ -13,6 +13,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.InsertPart
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.InsertPartnerApiAccessHistoryY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.InsertPartnerApiAccessHistoryY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.InsertPartnerApiAccessHistoryY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.InsertPartnerApiAccessHistoryY2028Logic;
 
 /**
  * APIパートナー履歴保存年切替Service
@@ -74,7 +75,11 @@ public class SwitchYearSavePartnerApiLoginHistoryService {
     @Autowired
     private InsertPartnerApiAccessHistoryY2027Logic insertPartnerApiAccessHistoryY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** APIパートナー接続履歴保存Logic(2028) */
+    @Autowired
+    private InsertPartnerApiAccessHistoryY2028Logic insertPartnerApiAccessHistoryY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -123,6 +128,10 @@ public class SwitchYearSavePartnerApiLoginHistoryService {
             // 2027年
             case YEAR_2027:
                 return insertPartnerApiAccessHistoryY2027Logic.practice(baseEntity);
+
+            // 2028年
+            case YEAR_2028:
+                return insertPartnerApiAccessHistoryY2028Logic.practice(baseEntity);
 
             // case次回追加位置
 

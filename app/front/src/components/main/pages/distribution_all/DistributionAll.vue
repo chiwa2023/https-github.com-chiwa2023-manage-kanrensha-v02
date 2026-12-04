@@ -1,17 +1,17 @@
 ﻿<script setup lang="ts">
-import { AccessTokenNotFoundError, getAuthorizedPromiseArea, getErrorMessage, getErrorUniqueIdMessage, getLoginUser, MessageConstants, MessageView, PagingControl, TokenRefreshError, type FrameworkMessageAndResultDtoInterface, type LeastUserDtoInterface } from 'seijishikin-jp-normalize_common-tool';
-import { computed, ref, toRaw, type ComputedRef, type Ref } from 'vue';
+import { AccessTokenNotFoundError, getAuthorizedPromiseArea, getErrorMessage, getLoginUser, MessageConstants, MessageView, TokenRefreshError, type FrameworkMessageAndResultDtoInterface, type LeastUserDtoInterface } from 'seijishikin-jp-normalize_common-tool';
+import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import RoutePathConstants from '../../../../routePathConstants';
 import AdminInfo from '../../common/user_info/AdminInfo.vue';
 import { DistributionAllCapsuleDto, type DistributionAllCapsuleDtoInterface } from '../../dto/distribution_all/distributionAllCapsuleDto.ts';
 
 // よく使う定数
 const BLANK: string = "";
-const INIT_NUMBER: number = 0;
-const INIT_BOOLEAN: boolean = false;
+// const INIT_NUMBER: number = 0;
+// const INIT_BOOLEAN: boolean = false;
 // const SERVER_STATUS_OK: number = 200;
 const SERVER_STATUS_ERROR: number = 400;
-const SEARCH_LIMIT: number = 20;
+// const SEARCH_LIMIT: number = 20;
 const INQUIRE_FLG: boolean = false;
 const ERR_MESS_ONLY: boolean = true;
 const MESS_PAGE_NAME: string = "ユーザ全配信(メンテ予定など)";
@@ -55,11 +55,10 @@ function onSave() {
         if (disableSave.value) {
             // テストメールアドレス入力がある場合はテスト送信
             url = urlBack + "/distribution-all/trial";
-        }else{
+        } else {
             url = urlBack + "/distribution-all/execute";
         }
 
-        alert(url);
         const method = "POST";
         const body = JSON.stringify(capsuleDto.value);
         const headers = {
@@ -143,8 +142,8 @@ function onSave() {
             テスト配信(メールアドレス)
         </div>
         <div class="right-area">
-            <input type="text" v-model="capsuleDto.mailAddTrial"> <button class="left-space"
-                :disabled="!disableSave" @click="onSave">送信</button>
+            <input type="text" v-model="capsuleDto.mailAddTrial"> <button class="left-space" :disabled="!disableSave"
+                @click="onSave">送信</button>
         </div>
     </div>
     <div class="footer">

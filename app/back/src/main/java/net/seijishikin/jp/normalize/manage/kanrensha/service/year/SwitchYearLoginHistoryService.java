@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.SaveLoginS
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.SaveLoginStatusHistoryY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.SaveLoginStatusHistoryY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.SaveLoginStatusHistoryY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.SaveLoginStatusHistoryY2028Logic;
 
 /**
  * ログイン履歴記録Service
@@ -77,7 +78,11 @@ public class SwitchYearLoginHistoryService {
     @Autowired
     private SaveLoginStatusHistoryY2027Logic saveLoginStatusHistoryY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** ログイン履歴複写Logic(2028) */
+    @Autowired
+    private SaveLoginStatusHistoryY2028Logic saveLoginStatusHistoryY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -134,6 +139,10 @@ public class SwitchYearLoginHistoryService {
             // 2027年
             case YEAR_2027:
                 return saveLoginStatusHistoryY2027Logic.practice(baseEntity);
+
+            // 2028年
+            case YEAR_2028:
+                return saveLoginStatusHistoryY2028Logic.practice(baseEntity);
 
             // case次回追加位置
 

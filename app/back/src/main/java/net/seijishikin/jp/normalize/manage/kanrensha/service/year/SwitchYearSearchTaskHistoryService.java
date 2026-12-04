@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.SearchTask
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.SearchTaskHistoryY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.SearchTaskHistoryY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.SearchTaskHistoryY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.SearchTaskHistoryY2028Logic;
 
 /**
  * タスク計画履歴取得年展開Service
@@ -77,7 +78,11 @@ public class SwitchYearSearchTaskHistoryService {
     @Autowired
     private SearchTaskHistoryY2027Logic searchTaskHistoryY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画履歴取得Logic(2028) */
+    @Autowired
+    private SearchTaskHistoryY2028Logic searchTaskHistoryY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -126,6 +131,10 @@ public class SwitchYearSearchTaskHistoryService {
             // 2027年
             case YEAR_2027:
                 return searchTaskHistoryY2027Logic.practice(planCode);
+
+            // 2028年
+            case YEAR_2028:
+                return searchTaskHistoryY2028Logic.practice(planCode);
 
             // case次回追加位置
 
