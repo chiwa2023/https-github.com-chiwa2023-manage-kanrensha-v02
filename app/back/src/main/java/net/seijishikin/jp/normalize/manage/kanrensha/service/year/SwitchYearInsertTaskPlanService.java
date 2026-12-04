@@ -85,7 +85,9 @@ public class SwitchYearInsertTaskPlanService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画追加Logic(2028) */
     @Autowired
-    private InsertTaskPlanY2028Logic insertTaskPlanY2028Logic;// field次回追加位置
+    private InsertTaskPlanY2028Logic insertTaskPlanY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

@@ -1,6 +1,6 @@
 package net.seijishikin.jp.normalize.manage.kanrensha.batch.distribution_all;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.LocalDateTime;
 
@@ -36,6 +36,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.utils.CreateLeastUserForTes
 @DirtiesContext(classMode = ClassMode.BEFORE_CLASS)
 @Sql("DistributionAllBatchConfigurationTest.sql")
 class DistributionAllBatchConfigurationTest {
+    // CHECKSTYLE:OFF MagicNumber
 
     /** テストユーティリティ */
     @Autowired

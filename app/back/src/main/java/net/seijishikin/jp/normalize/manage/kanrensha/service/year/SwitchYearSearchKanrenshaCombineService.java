@@ -80,7 +80,9 @@ public class SwitchYearSearchKanrenshaCombineService {
     private static final int YEAR_2028 = 2028;
     /** 関連者紐づけ検索Logic(2028) */
     @Autowired
-    private SearchKanrenshaCombineY2028Logic searchKanrenshaCombineY2028Logic;// field次回追加位置
+    private SearchKanrenshaCombineY2028Logic searchKanrenshaCombineY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

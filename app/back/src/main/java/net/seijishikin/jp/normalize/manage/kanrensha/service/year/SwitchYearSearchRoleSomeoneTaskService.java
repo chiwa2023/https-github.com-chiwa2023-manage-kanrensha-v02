@@ -89,7 +89,9 @@ public class SwitchYearSearchRoleSomeoneTaskService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画検索Logic(2028) */
     @Autowired
-    private SearchRoleSomeoneTaskY2028Logic searchRoleSomeoneTaskY2028Logic;// field次回追加位置
+    private SearchRoleSomeoneTaskY2028Logic searchRoleSomeoneTaskY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

@@ -82,7 +82,9 @@ public class SwitchYearTaskFailureService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画挿入Logic(2025) */
     @Autowired
-    private UpdateTaskListFailureY2028Logic updateTaskListFailureY2028Logic;// field次回追加位置
+    private UpdateTaskListFailureY2028Logic updateTaskListFailureY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

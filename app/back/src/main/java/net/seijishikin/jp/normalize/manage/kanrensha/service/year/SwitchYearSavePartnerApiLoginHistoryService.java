@@ -79,7 +79,9 @@ public class SwitchYearSavePartnerApiLoginHistoryService {
     private static final int YEAR_2028 = 2028;
     /** APIパートナー接続履歴保存Logic(2028) */
     @Autowired
-    private InsertPartnerApiAccessHistoryY2028Logic insertPartnerApiAccessHistoryY2028Logic;// field次回追加位置
+    private InsertPartnerApiAccessHistoryY2028Logic insertPartnerApiAccessHistoryY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

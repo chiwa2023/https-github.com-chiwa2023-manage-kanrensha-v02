@@ -28,6 +28,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.entity.UserPersonEntity;
 @SpringBootTest
 @DirtiesContext(classMode = ClassMode.BEFORE_CLASS)
 class DistributionAllItemWriterTest {
+    // CHECKSTYLE:OFF MagicNumber
 
     /** テスト対象 */
     @Autowired
@@ -60,8 +61,7 @@ class DistributionAllItemWriterTest {
         JobParameters jobParameters = new JobParametersBuilder()//
                 .addString("messageTitle", "メンテナンスのお知らせ")//
                 .addString("messageBody", "脆弱制によるメンテナンスを実施します")//
-                .addLong(RecordTaskPlanJobExecutionListner.KEY_CODE, (long) 187)
-                .toJobParameters();
+                .addLong(RecordTaskPlanJobExecutionListner.KEY_CODE, (long) 187).toJobParameters();
         return MetaDataInstanceFactory.createStepExecution(jobParameters);
     }
 
