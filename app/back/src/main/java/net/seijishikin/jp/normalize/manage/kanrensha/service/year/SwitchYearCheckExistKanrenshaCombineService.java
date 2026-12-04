@@ -89,7 +89,9 @@ public class SwitchYearCheckExistKanrenshaCombineService {
     private static final int YEAR_2028 = 2028;
     /** 関連者紐づけ年存在確認Logic(2028) */
     @Autowired
-    private CheckExistKanrenshaCombineY2028Logic checkExistKanrenshaCombineY2028Logic;// field次回追加位置
+    private CheckExistKanrenshaCombineY2028Logic checkExistKanrenshaCombineY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

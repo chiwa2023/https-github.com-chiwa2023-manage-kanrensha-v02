@@ -82,7 +82,9 @@ public class SwitchYearInsertSaveStorageService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画挿入Logic(2028) */
     @Autowired
-    private InsertSaveStorageY2028Logic insertSaveStorageY2028Logic;// field次回追加位置
+    private InsertSaveStorageY2028Logic insertSaveStorageY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

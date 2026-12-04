@@ -88,7 +88,9 @@ public class SwitchYearInsertCombineOrgService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画挿入Logic(2025) */
     @Autowired
-    private InsertCombineOrgY2028Logic insertCombineOrgY2028Logic;// field次回追加位置
+    private InsertCombineOrgY2028Logic insertCombineOrgY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

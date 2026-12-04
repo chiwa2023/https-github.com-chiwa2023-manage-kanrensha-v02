@@ -82,7 +82,9 @@ public class SwitchYearSearchTaskHistoryService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画履歴取得Logic(2028) */
     @Autowired
-    private SearchTaskHistoryY2028Logic searchTaskHistoryY2028Logic;// field次回追加位置
+    private SearchTaskHistoryY2028Logic searchTaskHistoryY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

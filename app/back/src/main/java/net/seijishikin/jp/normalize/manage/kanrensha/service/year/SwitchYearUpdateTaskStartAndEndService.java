@@ -82,7 +82,9 @@ public class SwitchYearUpdateTaskStartAndEndService {
     private static final int YEAR_2028 = 2028;
     /** タスク計画終了更新Logic(2028) */
     @Autowired
-    private UpdateTaskStartAndEndY2028Logic updateTaskStartAndEndY2028Logic;// field次回追加位置
+    private UpdateTaskStartAndEndY2028Logic updateTaskStartAndEndY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

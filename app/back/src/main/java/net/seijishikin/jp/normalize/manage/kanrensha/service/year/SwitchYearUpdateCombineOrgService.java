@@ -94,7 +94,9 @@ public class SwitchYearUpdateCombineOrgService {
     private static final int YEAR_2028 = 2028;
     /** 関連者紐づけ更新Logic(2028) */
     @Autowired
-    private UpdateCombineOrgY2028Logic updateCombineOrgY2028Logic;// field次回追加位置
+    private UpdateCombineOrgY2028Logic updateCombineOrgY2028Logic;
+    
+    // field次回追加位置
 
     /**
      * 処理を行う

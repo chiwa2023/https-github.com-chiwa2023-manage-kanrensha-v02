@@ -1,6 +1,7 @@
 package net.seijishikin.jp.normalize.manage.kanrensha.batch.distribution_all;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.entity.UserPersonEntity;
 @DirtiesContext(classMode = ClassMode.BEFORE_CLASS)
 @Sql("DistributionAllItemReaderTest.sql")
 class DistributionAllItemReaderTest {
+    // CHECKSTYLE:OFF MagicNumber
 
     /** テスト対象 */
     @Autowired
