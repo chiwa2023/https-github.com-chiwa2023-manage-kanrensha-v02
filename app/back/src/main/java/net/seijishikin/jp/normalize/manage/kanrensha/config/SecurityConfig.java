@@ -161,6 +161,7 @@ public class SecurityConfig { // NOPMD TooManyMethods
                                     PathRouteConstants.ROOT + "/dump-master-min/**", //
                                     PathRouteConstants.ROOT + "/dump-master-std/**", //
                                     PathRouteConstants.ROOT + "/dump-code-move/execute", //
+                                    PathRouteConstants.ROOT + "/distribution-all/**", //
                                     PathRouteConstants.ROOT + "/edit-user/search", //
                                     PathRouteConstants.ROOT + "/file/delete-temp-file", //
                                     PathRouteConstants.ROOT + "/file/download", //
