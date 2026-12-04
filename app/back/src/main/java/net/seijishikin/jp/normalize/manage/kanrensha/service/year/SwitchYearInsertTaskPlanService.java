@@ -19,6 +19,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.InsertTask
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.InsertTaskPlanY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.InsertTaskPlanY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.InsertTaskPlanY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.InsertTaskPlanY2028Logic;
 
 /**
  * タスク計画挿入(年管理)Service develop_security
@@ -80,7 +81,11 @@ public class SwitchYearInsertTaskPlanService {
     @Autowired
     private InsertTaskPlanY2027Logic insertTaskPlanY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画追加Logic(2028) */
+    @Autowired
+    private InsertTaskPlanY2028Logic insertTaskPlanY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -140,6 +145,11 @@ public class SwitchYearInsertTaskPlanService {
             // 2027年
             case YEAR_2027:
                 return insertTaskPlanY2027Logic.practice(userDtoWork, userDtoInsert, startDatetime, taskPlanCode,
+                        mapParam);
+
+            // 2028年
+            case YEAR_2028:
+                return insertTaskPlanY2028Logic.practice(userDtoWork, userDtoInsert, startDatetime, taskPlanCode,
                         mapParam);
 
             // case次回追加位置

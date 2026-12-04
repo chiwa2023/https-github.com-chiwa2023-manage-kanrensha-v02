@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.GetRoleSom
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.GetRoleSomeoneTaskY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.GetRoleSomeoneTaskY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.GetRoleSomeoneTaskY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.GetRoleSomeoneTaskY2028Logic;
 
 /**
  * 年切り替え指定権限タスク計画取得Service
@@ -77,7 +78,11 @@ public class SwitchYearGetRoleSomeoneTaskService {
     @Autowired
     private GetRoleSomeoneTaskY2027Logic getRoleSomeoneTaskY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画履歴取得Logic(2028) */
+    @Autowired
+    private GetRoleSomeoneTaskY2028Logic getRoleSomeoneTaskY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -125,6 +130,10 @@ public class SwitchYearGetRoleSomeoneTaskService {
             // 2027年
             case YEAR_2027:
                 return getRoleSomeoneTaskY2027Logic.practice(userDto);
+
+            // 2028年
+            case YEAR_2028:
+                return getRoleSomeoneTaskY2028Logic.practice(userDto);
 
             // case次回追加位置
 

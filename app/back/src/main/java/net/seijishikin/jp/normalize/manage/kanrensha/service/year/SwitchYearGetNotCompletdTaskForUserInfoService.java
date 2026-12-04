@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.GetNotComp
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.GetNotCompletdTaskY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.GetNotCompletdTaskY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.GetNotCompletdTaskY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.GetNotCompletdTaskY2028Logic;
 
 /**
  * 年切り替え未処理タスク計画取得Service
@@ -80,7 +81,11 @@ public class SwitchYearGetNotCompletdTaskForUserInfoService {
     @Autowired
     private GetNotCompletdTaskY2027Logic getNotCompletdTaskY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画履歴取得Logic(2028) */
+    @Autowired
+    private GetNotCompletdTaskY2028Logic getNotCompletdTaskY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -128,6 +133,10 @@ public class SwitchYearGetNotCompletdTaskForUserInfoService {
             // 2027年
             case YEAR_2027:
                 return getNotCompletdTaskY2027Logic.practice(userDto, NOT_COMPLETE_TASK_LIMIT);
+
+            // 2028年
+            case YEAR_2028:
+                return getNotCompletdTaskY2028Logic.practice(userDto, NOT_COMPLETE_TASK_LIMIT);
 
             // case次回追加位置
 

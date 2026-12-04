@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.InsertComb
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.InsertCombineOrgY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.InsertCombineOrgY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.InsertCombineOrgY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.InsertCombineOrgY2028Logic;
 
 /**
  * 年ごとで個人団体紐づけに挿入Service
@@ -83,7 +84,11 @@ public class SwitchYearInsertCombineOrgService {
     @Autowired
     private InsertCombineOrgY2027Logic insertCombineOrgY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画挿入Logic(2025) */
+    @Autowired
+    private InsertCombineOrgY2028Logic insertCombineOrgY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -161,6 +166,13 @@ public class SwitchYearInsertCombineOrgService {
                     // 2027年
                     case YEAR_2027:
                         if (noRecord.equals(insertCombineOrgY2027Logic.practice(entity, userDto))) {
+                            return false;
+                        }
+                        break;
+
+                    // 2028年
+                    case YEAR_2028:
+                        if (noRecord.equals(insertCombineOrgY2028Logic.practice(entity, userDto))) {
                             return false;
                         }
                         break;

@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.InsertSave
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.InsertSaveStorageY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.InsertSaveStorageY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.InsertSaveStorageY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.InsertSaveStorageY2028Logic;
 
 /**
  * 書証保存(年管理)Service
@@ -77,7 +78,11 @@ public class SwitchYearInsertSaveStorageService {
     @Autowired
     private InsertSaveStorageY2027Logic insertSaveStorageY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画挿入Logic(2028) */
+    @Autowired
+    private InsertSaveStorageY2028Logic insertSaveStorageY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -128,6 +133,10 @@ public class SwitchYearInsertSaveStorageService {
             // 2027年
             case YEAR_2027:
                 return insertSaveStorageY2027Logic.practice(userDto, path, shoshouKbn);
+
+            // 2028年
+            case YEAR_2028:
+                return insertSaveStorageY2028Logic.practice(userDto, path, shoshouKbn);
 
             // case次回追加位置
 

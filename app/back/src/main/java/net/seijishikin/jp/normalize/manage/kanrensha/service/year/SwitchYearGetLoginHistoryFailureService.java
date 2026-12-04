@@ -18,6 +18,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.GetLoginHi
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.GetLoginHistoryFailureY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.GetLoginHistoryFailureY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.GetLoginHistoryFailureY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.GetLoginHistoryFailureY2028Logic;
 
 /**
  * 年切替え失敗ログイン履歴取得Service
@@ -82,7 +83,11 @@ public class SwitchYearGetLoginHistoryFailureService {
     @Autowired
     private GetLoginHistoryFailureY2027Logic getLoginHistoryFailureY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画検索Logic(2028) */
+    @Autowired
+    private GetLoginHistoryFailureY2028Logic getLoginHistoryFailureY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -145,6 +150,11 @@ public class SwitchYearGetLoginHistoryFailureService {
                 // 2027年
                 case YEAR_2027:
                     count += getLoginHistoryFailureY2027Logic.practice(email, starDateTime, endDateTime);
+                    break;
+
+                // 2028年
+                case YEAR_2028:
+                    count += getLoginHistoryFailureY2028Logic.practice(email, starDateTime, endDateTime);
                     break;
 
                 // case次回追加位置

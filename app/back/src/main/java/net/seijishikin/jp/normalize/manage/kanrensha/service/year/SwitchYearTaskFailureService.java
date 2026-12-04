@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.UpdateTask
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.UpdateTaskListFailureY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.UpdateTaskListFailureY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.UpdateTaskListFailureY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.UpdateTaskListFailureY2028Logic;
 
 /**
  * タスク計画失敗記録Service
@@ -77,7 +78,11 @@ public class SwitchYearTaskFailureService {
     @Autowired
     private UpdateTaskListFailureY2027Logic updateTaskListFailureY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画挿入Logic(2025) */
+    @Autowired
+    private UpdateTaskListFailureY2028Logic updateTaskListFailureY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -129,6 +134,10 @@ public class SwitchYearTaskFailureService {
             // 2027年
             case YEAR_2027:
                 return updateTaskListFailureY2027Logic.practice(userDto, taskId, taskCode, endDatetime);
+
+            // 2028年
+            case YEAR_2028:
+                return updateTaskListFailureY2028Logic.practice(userDto, taskId, taskCode, endDatetime);
 
             // case次回追加位置
 

@@ -14,6 +14,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.SearchKanr
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.SearchKanrenshaCombineY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.SearchKanrenshaCombineY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.SearchKanrenshaCombineY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.SearchKanrenshaCombineY2028Logic;
 
 /**
  * 年切り替え関連者紐づけ検索Service
@@ -75,7 +76,11 @@ public class SwitchYearSearchKanrenshaCombineService {
     @Autowired
     private SearchKanrenshaCombineY2027Logic searchKanrenshaCombineY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** 関連者紐づけ検索Logic(2028) */
+    @Autowired
+    private SearchKanrenshaCombineY2028Logic searchKanrenshaCombineY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -124,6 +129,10 @@ public class SwitchYearSearchKanrenshaCombineService {
             // 2027年
             case YEAR_2027:
                 return searchKanrenshaCombineY2027Logic.practice(capsuleDto);
+
+            // 2028年
+            case YEAR_2028:
+                return searchKanrenshaCombineY2028Logic.practice(capsuleDto);
 
             // case次回追加位置
 

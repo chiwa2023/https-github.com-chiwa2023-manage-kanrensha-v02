@@ -16,6 +16,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.UpdateTask
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.UpdateTaskStartAndEndY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.UpdateTaskStartAndEndY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.UpdateTaskStartAndEndY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.UpdateTaskStartAndEndY2028Logic;
 
 /**
  * タスク計画終了更新年切替
@@ -77,7 +78,11 @@ public class SwitchYearUpdateTaskStartAndEndService {
     @Autowired
     private UpdateTaskStartAndEndY2027Logic updateTaskStartAndEndY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画終了更新Logic(2028) */
+    @Autowired
+    private UpdateTaskStartAndEndY2028Logic updateTaskStartAndEndY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -129,6 +134,10 @@ public class SwitchYearUpdateTaskStartAndEndService {
             // 2027年
             case YEAR_2027:
                 return updateTaskStartAndEndY2027Logic.practice(userDto, taskPlanId, endTime);
+
+            // 2028年
+            case YEAR_2028:
+                return updateTaskStartAndEndY2028Logic.practice(userDto, taskPlanId, endTime);
 
             // case次回追加位置
 

@@ -15,6 +15,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.GetSaveSto
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.GetSaveStorageY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.GetSaveStorageY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.GetSaveStorageY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.GetSaveStorageY2028Logic;
 
 /**
  * 年切り替え保存ファイル取得Service
@@ -75,7 +76,11 @@ public class SwitchYearGetStorageFielByIdService {
     @Autowired
     private GetSaveStorageY2027Logic getSaveStorageY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画挿入Logic(2028) */
+    @Autowired
+    private GetSaveStorageY2028Logic getSaveStorageY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -124,6 +129,10 @@ public class SwitchYearGetStorageFielByIdService {
             // 2027年
             case YEAR_2027:
                 return getSaveStorageY2027Logic.practice(taskId);
+
+            // 2028年
+            case YEAR_2028:
+                return getSaveStorageY2028Logic.practice(taskId);
 
             // case次回追加位置
 

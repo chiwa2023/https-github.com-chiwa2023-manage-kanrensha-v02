@@ -19,6 +19,7 @@ import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2024.SearchTask
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2025.SearchTaskPlanY2025Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2026.SearchTaskPlanY2026Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2027.SearchTaskPlanY2027Logic;
+import net.seijishikin.jp.normalize.manage.kanrensha.logic.year.y2028.SearchTaskPlanY2028Logic;
 import net.seijishikin.jp.normalize.manage.kanrensha.repository.TaskInfoRepository;
 
 /**
@@ -89,7 +90,11 @@ public class SwitchYearSearchTaskPlanService {
     @Autowired
     private SearchTaskPlanY2027Logic searchTaskPlanY2027Logic;
 
-    // field次回追加位置
+    /** 実施年(2028) */
+    private static final int YEAR_2028 = 2028;
+    /** タスク計画検索Logic(2028) */
+    @Autowired
+    private SearchTaskPlanY2028Logic searchTaskPlanY2028Logic;// field次回追加位置
 
     /**
      * 処理を行う
@@ -193,6 +198,16 @@ public class SwitchYearSearchTaskPlanService {
                     resultDto.setLimit(resultDto2027.getLimit());
                     resultDto.setAllCount(resultDto.getAllCount() + resultDto2027.getAllCount());
                     resultDto.setPageNumber(resultDto2027.getPageNumber());
+                    break;
+
+                // 2028年
+                case YEAR_2028:
+                    SearchTaskPlanResultDto resultDto2028 = searchTaskPlanY2028Logic.practice(taskInfoCount,
+                            capsuleDto);
+                    resultDto.getListTaskPlan().addAll(resultDto2028.getListTaskPlan());
+                    resultDto.setLimit(resultDto2028.getLimit());
+                    resultDto.setAllCount(resultDto.getAllCount() + resultDto2028.getAllCount());
+                    resultDto.setPageNumber(resultDto2028.getPageNumber());
                     break;
 
                 // case次回追加位置
